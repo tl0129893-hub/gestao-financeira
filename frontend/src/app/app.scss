@@ -1,0 +1,47 @@
+@use '@angular/material' as mat;
+
+mat-toolbar {
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: var(--mat-sys-primary),
+      container-text-color: var(--mat-sys-on-primary),
+    )
+  );
+  @include mat.button-overrides(
+    (
+      text-label-text-color: var(--mat-sys-on-primary),
+      text-state-layer-color: var(--mat-sys-on-primary),
+    )
+  );
+}
+
+.espaco {
+  flex: 1;
+}
+
+.nome {
+  margin-right: 8px;
+  font: var(--mat-sys-body-medium);
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+  padding: 8px 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+nav a {
+  flex-shrink: 0;
+}
+
+nav .ativa {
+  background: var(--mat-sys-surface-container-high);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}

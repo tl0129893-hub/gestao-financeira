@@ -1,0 +1,54 @@
+<header class="cabecalho">
+  <h2>Contas</h2>
+  <button matButton="filled" type="button" (click)="editar(null)">Nova conta</button>
+</header>
+
+@if (contas.error()) {
+  <p class="erro" role="alert">Não foi possível carregar as contas.</p>
+} @else if (contas.hasValue()) {
+  @if (contas.value().length) {
+    <div class="rolagem">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th scope="col">Nome</th>
+            <th scope="col" class="numero">Saldo inicial</th>
+            <th scope="col" class="numero">Saldo atual</th>
+            <th scope="col"><span class="cdk-visually-hidden">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (conta of contas.value(); track conta.id) {
+            <tr>
+              <td>{{ conta.nome }}</td>
+              <td class="numero">{{ conta.saldoInicial | currency }}</td>
+              <td class="numero" [class.despesa]="conta.saldo < 0">{{ conta.saldo | currency }}</td>
+              <td class="acoes">
+                <button
+                  matButton
+                  type="button"
+                  [attr.aria-label]="'Editar ' + conta.nome"
+                  (click)="editar(conta)"
+                >
+                  Editar
+                </button>
+                <button
+                  matButton
+                  type="button"
+                  [attr.aria-label]="'Excluir ' + conta.nome"
+                  (click)="excluir(conta)"
+                >
+                  Excluir
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p>Nenhuma conta ainda. Cadastre, por exemplo, sua conta corrente ou carteira.</p>
+  }
+} @else {
+  <p>Carregando…</p>
+}

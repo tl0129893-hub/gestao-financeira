@@ -1,0 +1,57 @@
+<header class="cabecalho">
+  <h2>Transferências</h2>
+  <app-seletor-mes [(mes)]="mes" />
+  <button matButton="filled" type="button" [disabled]="!podeTransferir()" (click)="criar()">
+    Nova transferência
+  </button>
+</header>
+
+@if (contas() && !podeTransferir()) {
+  <p>Para transferir, cadastre ao menos duas <a routerLink="/contas">contas</a>.</p>
+}
+
+@if (erro()) {
+  <p class="erro" role="alert">Não foi possível carregar as transferências.</p>
+} @else if (transferencias.hasValue()) {
+  @if (transferencias.value().length) {
+    <div class="rolagem">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th scope="col">Data</th>
+            <th scope="col">De</th>
+            <th scope="col">Para</th>
+            <th scope="col" class="numero">Valor</th>
+            <th scope="col"><span class="cdk-visually-hidden">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of transferencias.value(); track item.id) {
+            <tr>
+              <td>{{ item.data | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ item.origemNome }}</td>
+              <td>{{ item.destinoNome }}</td>
+              <td class="numero">{{ item.valor | currency }}</td>
+              <td class="acoes">
+                <button
+                  matButton
+                  type="button"
+                  [attr.aria-label]="
+                    'Excluir transferência de ' + item.origemNome + ' para ' + item.destinoNome
+                  "
+                  (click)="excluir(item)"
+                >
+                  Excluir
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p>Nenhuma transferência neste mês.</p>
+  }
+} @else {
+  <p>Carregando…</p>
+}

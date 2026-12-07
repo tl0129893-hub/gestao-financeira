@@ -1,0 +1,30 @@
+<mat-toolbar>
+  <h1>Gestão Financeira</h1>
+  @if (usuario(); as usuario) {
+    <span class="espaco"></span>
+    <span class="nome">{{ usuario.nome }}</span>
+    <button matButton type="button" (click)="sair()">Sair</button>
+  }
+</mat-toolbar>
+
+@if (paginas().length) {
+  <nav aria-label="Principal">
+    @for (pagina of paginas(); track pagina.rota) {
+      <a
+        matButton
+        [routerLink]="pagina.rota"
+        routerLinkActive="ativa"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >{{ pagina.nome }}</a
+      >
+    }
+  </nav>
+}
+
+<main>
+  @if (erroAoSair()) {
+    <p role="alert">Não foi possível sair. Tente novamente.</p>
+  }
+  <router-outlet />
+</main>

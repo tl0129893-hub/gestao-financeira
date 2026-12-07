@@ -1,0 +1,19 @@
+@use '@angular/material' as mat;
+
+.filtros {
+  @include mat.theme(
+    (
+      density: -3,
+    )
+  );
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+mat-form-field {
+  width: 220px;
+}

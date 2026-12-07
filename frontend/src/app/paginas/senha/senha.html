@@ -1,0 +1,34 @@
+<form [formGroup]="form" (ngSubmit)="salvar()">
+  <h2>Minha senha</h2>
+  @if (usuario()?.senhaProvisoria) {
+    <p>Sua senha é provisória. Crie uma nova para continuar.</p>
+  }
+
+  <!-- Ajuda o gerenciador de senhas a identificar a conta. -->
+  <input type="email" autocomplete="username" [value]="usuario()?.email" readonly hidden />
+
+  <mat-form-field appearance="outline">
+    <mat-label>Senha atual</mat-label>
+    <input matInput type="password" formControlName="senhaAtual" autocomplete="current-password" />
+    <mat-error>Informe a senha atual.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Nova senha</mat-label>
+    <input matInput type="password" formControlName="novaSenha" autocomplete="new-password" />
+    <mat-hint>De 8 a 72 caracteres.</mat-hint>
+    <mat-error>Use de 8 a 72 caracteres.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Confirme a nova senha</mat-label>
+    <input matInput type="password" formControlName="confirmacao" autocomplete="new-password" />
+    <mat-error>Repita a nova senha.</mat-error>
+  </mat-form-field>
+
+  @if (erro()) {
+    <p class="erro" role="alert">{{ erro() }}</p>
+  }
+
+  <button matButton="filled" type="submit" [disabled]="enviando()">Alterar senha</button>
+</form>

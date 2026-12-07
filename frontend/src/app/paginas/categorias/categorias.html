@@ -1,0 +1,52 @@
+<header class="cabecalho">
+  <h2>Categorias</h2>
+  <button matButton="filled" type="button" (click)="editar(null)">Nova categoria</button>
+</header>
+
+@if (categorias.error()) {
+  <p class="erro" role="alert">Não foi possível carregar as categorias.</p>
+} @else if (categorias.hasValue()) {
+  @if (categorias.value().length) {
+    <div class="rolagem">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th scope="col">Nome</th>
+            <th scope="col">Tipo</th>
+            <th scope="col"><span class="cdk-visually-hidden">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (categoria of categorias.value(); track categoria.id) {
+            <tr>
+              <td>{{ categoria.nome }}</td>
+              <td>{{ categoria.tipo === 'RECEITA' ? 'Receita' : 'Despesa' }}</td>
+              <td class="acoes">
+                <button
+                  matButton
+                  type="button"
+                  [attr.aria-label]="'Editar ' + categoria.nome"
+                  (click)="editar(categoria)"
+                >
+                  Editar
+                </button>
+                <button
+                  matButton
+                  type="button"
+                  [attr.aria-label]="'Excluir ' + categoria.nome"
+                  (click)="excluir(categoria)"
+                >
+                  Excluir
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p>Nenhuma categoria ainda. Cadastre, por exemplo, Salário (receita) e Mercado (despesa).</p>
+  }
+} @else {
+  <p>Carregando…</p>
+}

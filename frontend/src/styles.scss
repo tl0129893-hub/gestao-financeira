@@ -1,0 +1,122 @@
+@use '@angular/material' as mat;
+
+$azul: #1e3a8a;
+$creme: #fdfbf7;
+$cinza-escuro: #334155;
+
+// Tons neutros derivados do creme, no lugar dos lilases da paleta padrão.
+$branco: #ffffff;
+$creme-escuro: #f3efe6;
+$linha: #e5e0d5;
+
+html {
+  height: 100%;
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        theme-type: light,
+      ),
+      typography: (
+        plain-family: "'Segoe UI', Roboto, Arial, sans-serif",
+        brand-family: "'Segoe UI', Roboto, Arial, sans-serif",
+      ),
+      density: 0,
+    )
+  );
+
+  // Cores exatas da marca sobre a paleta gerada pelo Material.
+  @include mat.theme-overrides(
+    (
+      primary: $azul,
+      on-primary: $branco,
+      background: $creme,
+      on-background: $cinza-escuro,
+      surface: $creme,
+      on-surface: $cinza-escuro,
+      on-surface-variant: $cinza-escuro,
+      surface-container: $branco,
+      surface-container-high: $creme-escuro,
+      secondary-container: $creme-escuro,
+      on-secondary-container: $azul,
+      outline-variant: $linha,
+    )
+  );
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--mat-sys-background);
+  color: var(--mat-sys-on-background);
+  font: var(--mat-sys-body-large);
+}
+
+// Elementos repetidos nas páginas.
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+    font: var(--mat-sys-headline-small);
+  }
+}
+
+.rolagem {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--mat-sys-body-medium);
+
+  th,
+  td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+    text-align: left;
+  }
+
+  td {
+    height: 40px;
+  }
+
+  .numero {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .acoes {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.mat-mdc-dialog-container .campos.mat-mdc-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 400px;
+  max-width: 100%;
+  // Sem isto, o rótulo flutuante do primeiro campo fica cortado.
+  padding-top: 8px;
+}
+
+.receita {
+  color: #166534;
+}
+
+.despesa,
+.erro {
+  color: var(--mat-sys-error);
+}

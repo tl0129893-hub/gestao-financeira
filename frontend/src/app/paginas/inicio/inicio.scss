@@ -1,0 +1,30 @@
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+dl > div {
+  padding: 16px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+}
+
+dt {
+  font: var(--mat-sys-body-medium);
+}
+
+dd {
+  margin: 8px 0 0;
+  font: var(--mat-sys-headline-small);
+}
+
+section {
+  margin-top: 32px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font: var(--mat-sys-title-medium);
+}

@@ -1,0 +1,105 @@
+<header class="cabecalho">
+  <h2>Lançamentos</h2>
+  <app-seletor-mes [(mes)]="mes" />
+  <button matButton="filled" type="button" [disabled]="!podeLancar()" (click)="editar(null)">
+    Novo lançamento
+  </button>
+</header>
+
+@if (opcoes() && !podeLancar()) {
+  <p>
+    Para lançar, cadastre ao menos uma <a routerLink="/contas">conta</a> e uma
+    <a routerLink="/categorias">categoria</a>.
+  </p>
+}
+
+@if (podeLancar()) {
+  <div class="filtros" role="group" aria-label="Filtros">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Categoria</mat-label>
+      <mat-select [(value)]="categoriaId" canSelectNullableOptions>
+        <mat-option [value]="null">Todas</mat-option>
+        @for (grupo of grupos(); track grupo.nome) {
+          <mat-optgroup [label]="grupo.nome">
+            @for (categoria of grupo.itens; track categoria.id) {
+              <mat-option [value]="categoria.id">{{ categoria.nome }}</mat-option>
+            }
+          </mat-optgroup>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Conta</mat-label>
+      <mat-select [(value)]="contaId" canSelectNullableOptions>
+        <mat-option [value]="null">Todas</mat-option>
+        @for (conta of opcoes()?.contas; track conta.id) {
+          <mat-option [value]="conta.id">{{ conta.nome }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    @if (filtrando()) {
+      <button matButton type="button" (click)="limparFiltros()">Limpar filtros</button>
+    }
+  </div>
+}
+
+@if (erro()) {
+  <p class="erro" role="alert">Não foi possível carregar os lançamentos.</p>
+} @else if (lancamentos.hasValue()) {
+  @if (lancamentos.value().length) {
+    <div class="rolagem">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th scope="col">Data</th>
+            <th scope="col">Descrição</th>
+            <th scope="col">Categoria</th>
+            <th scope="col">Conta</th>
+            <th scope="col" class="numero">Valor</th>
+            <th scope="col"><span class="cdk-visually-hidden">Ações</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of lancamentos.value(); track item.id) {
+            <tr>
+              <td>{{ item.data | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ item.descricao }}</td>
+              <td>{{ item.categoriaNome }}</td>
+              <td>{{ item.contaNome }}</td>
+              <td
+                class="numero"
+                [class.receita]="item.tipo === 'RECEITA'"
+                [class.despesa]="item.tipo === 'DESPESA'"
+              >
+                {{ item.tipo === 'RECEITA' ? '+' : '−' }} {{ item.valor | currency }}
+              </td>
+              <td class="acoes">
+                <button
+                  matButton
+                  type="button"
+                  [attr.aria-label]="'Editar ' + item.descricao"
+                  [disabled]="!opcoes()"
+                  (click)="editar(item)"
+                >
+                  Editar
+                </button>
+                <button
+                  matButton
+                  type="button"
+                  [attr.aria-label]="'Excluir ' + item.descricao"
+                  (click)="excluir(item)"
+                >
+                  Excluir
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p>Nenhum lançamento neste mês{{ filtrando() ? ' com esses filtros' : '' }}.</p>
+  }
+} @else {
+  <p>Carregando…</p>
+}

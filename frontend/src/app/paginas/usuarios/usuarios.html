@@ -1,0 +1,46 @@
+<header class="cabecalho">
+  <h2>Usuários</h2>
+  <button matButton="filled" type="button" (click)="criar()">Novo usuário</button>
+</header>
+
+@if (usuarios.error()) {
+  <p class="erro" role="alert">Não foi possível carregar os usuários.</p>
+} @else if (usuarios.hasValue()) {
+  <div class="rolagem">
+    <table class="tabela">
+      <thead>
+        <tr>
+          <th scope="col">Nome</th>
+          <th scope="col">E-mail</th>
+          <th scope="col">Perfil</th>
+          <th scope="col">Senha</th>
+          <th scope="col"><span class="cdk-visually-hidden">Ações</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (usuario of usuarios.value(); track usuario.id) {
+          <tr>
+            <td>{{ usuario.nome }}</td>
+            <td>{{ usuario.email }}</td>
+            <td>{{ usuario.papel === 'ADMIN' ? 'Administrador' : 'Usuário' }}</td>
+            <td>{{ usuario.senhaProvisoria ? 'Provisória' : 'Definida' }}</td>
+            <td class="acoes">
+              @if (usuario.id !== atual()?.id) {
+                <button
+                  matButton
+                  type="button"
+                  [attr.aria-label]="'Redefinir senha de ' + usuario.nome"
+                  (click)="redefinirSenha(usuario)"
+                >
+                  Redefinir senha
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p>Carregando…</p>
+}

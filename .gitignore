@@ -1,0 +1,16 @@
+# Dependências e arquivos gerados
+node_modules/
+target/
+dist/
+.angular/
+
+# Segredos e chaves
+.env
+*.pem
+*.key
+
+# Sistema, editores e logs
+.DS_Store
+Thumbs.db
+.idea/
+*.log

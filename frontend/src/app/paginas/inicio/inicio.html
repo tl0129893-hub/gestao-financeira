@@ -1,0 +1,60 @@
+<header class="cabecalho">
+  <h2>Olá, {{ usuario()?.nome }}</h2>
+  <app-seletor-mes [(mes)]="mes" />
+</header>
+
+@if (resumo.error()) {
+  <p class="erro" role="alert">Não foi possível carregar o resumo.</p>
+} @else if (resumo.hasValue()) {
+  @let r = resumo.value();
+  <dl>
+    <div>
+      <dt>Receitas do mês</dt>
+      <dd class="receita">{{ r.receitas | currency }}</dd>
+    </div>
+    <div>
+      <dt>Despesas do mês</dt>
+      <dd class="despesa">{{ r.despesas | currency }}</dd>
+    </div>
+    <div>
+      <dt>Resultado do mês</dt>
+      <dd [class.despesa]="r.resultado < 0">{{ r.resultado | currency }}</dd>
+    </div>
+    <div>
+      <dt>Saldo geral hoje</dt>
+      <dd [class.despesa]="r.saldoTotal < 0">{{ r.saldoTotal | currency }}</dd>
+    </div>
+  </dl>
+} @else {
+  <p>Carregando…</p>
+}
+
+<section aria-labelledby="titulo-saldos">
+  <h3 id="titulo-saldos">Saldo por conta</h3>
+  @if (contas.error()) {
+    <p class="erro" role="alert">Não foi possível carregar as contas.</p>
+  } @else if (contas.hasValue()) {
+    @if (contas.value().length) {
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th scope="col">Conta</th>
+            <th scope="col" class="numero">Saldo</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (conta of contas.value(); track conta.id) {
+            <tr>
+              <td>{{ conta.nome }}</td>
+              <td class="numero" [class.despesa]="conta.saldo < 0">{{ conta.saldo | currency }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p>Nenhuma conta ainda. <a routerLink="/contas">Cadastre a primeira</a>.</p>
+    }
+  } @else {
+    <p>Carregando…</p>
+  }
+</section>
